@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0645c8"><title>India Mega Store | Shop Smart</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fc;color:#171b2d;font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.strip{background:#f0f2fa;padding:9px 3%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.head{background:#fff;padding:15px 3%;display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:10px;min-width:260px}.bag{font-size:45px}.brand strong{font-size:27px;line-height:.95;color:#10265d;display:block}.brand small{font-size:12px;font-weight:bold}
+.search{display:flex;flex:1;max-width:680px;border:1px solid #cbd2e3;border-radius:10px;overflow:hidden}.search input{border:0;outline:0;padding:15px;width:100%;font-size:15px}.search button{border:0;background:#0755ed;color:white;font-size:22px;padding:0 23px;cursor:pointer}
+.head-actions{display:flex;gap:18px;align-items:center;font-weight:bold;white-space:nowrap}.head-actions button{border:0;background:white;font-size:15px;cursor:pointer}
+nav{background:#0645c8;color:white;display:flex;gap:30px;padding:15px 3%;overflow:auto;white-space:nowrap;font-weight:bold}nav a:first-child{color:#ffdf28}
+main{max-width:1500px;margin:auto;padding:14px 15px 40px}
+.hero{min-height:275px;border-radius:15px;overflow:hidden;background:linear-gradient(100deg,#ffe45a,#ffbd12);display:flex;align-items:center;justify-content:space-between;padding:28px 4%;position:relative}
+.hero-copy{position:relative;z-index:1}.hero h1{font-size:clamp(32px,5vw,62px);line-height:.98;margin:0;color:#09265e}.hero h1 span{color:#e90055}.hero p{font-size:23px;font-weight:bold;color:#10265d;margin:14px 0}.hero .cta{background:#ed0751;color:white;border:0;border-radius:30px;padding:13px 27px;font-size:18px;font-weight:bold;cursor:pointer}
+.hero-art{font-size:clamp(70px,12vw,150px);padding:0 5%;filter:drop-shadow(0 12px 8px #8b540044)}.offer{background:#5c13ce;color:white;border-radius:20px;padding:18px 26px;text-align:center;transform:rotate(-3deg);font-weight:bold;font-size:24px}.offer b{display:block;font-size:clamp(38px,5vw,65px);color:#ffec00}
+.categories{display:grid;grid-template-columns:repeat(10,minmax(75px,1fr));gap:8px;margin:13px 0 22px}.cat{background:white;border-radius:13px;padding:13px 5px;text-align:center;font-weight:bold;box-shadow:0 2px 8px #15265c0b}.cat i{display:block;font-style:normal;font-size:36px;margin-bottom:7px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 12px}.section-head h2{margin:0;font-size:25px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}
+.products{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.product{background:#fff;border:1px solid #e0e5f1;border-radius:13px;padding:10px;min-width:0;position:relative}.discount{position:absolute;top:9px;left:9px;background:#18bf28;color:#fff;padding:5px 7px;border-radius:6px;font-size:12px;font-weight:bold}.pic{height:155px;background:linear-gradient(140deg,#f6f8ff,#e9efff);border-radius:9px;display:grid;place-items:center;font-size:72px}.product h3{font-size:14px;font-weight:normal;min-height:34px;margin:10px 0 6px}.price{font-size:19px;color:#e50024;font-weight:800}.old{font-size:12px;color:#777;text-decoration:line-through;margin-left:5px}.add{background:#0755ed;color:white;border:0;border-radius:8px;width:100%;padding:10px 4px;margin-top:10px;font-weight:bold;cursor:pointer}.side{display:flex;flex-direction:column;gap:12px}.perks,.refer{background:white;border-radius:13px;padding:16px}.perk{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f7}.perk:last-child{border:0}.perk i{font-size:25px;font-style:normal}.perk b{display:block}.perk small{color:#686d7b}.refer{background:linear-gradient(135deg,#7614df,#a11cf3);color:white;font-size:21px;font-weight:bold}.refer small{display:block;font-size:14px;margin-top:7px}.cart-panel{display:none;position:fixed;right:14px;top:70px;width:min(360px,calc(100% - 28px));max-height:75vh;overflow:auto;background:white;box-shadow:0 8px 30px #0003;border-radius:14px;padding:18px;z-index:9}.cart-panel.open{display:block}.cart-row{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;font-size:14px}.checkout{width:100%;padding:12px;background:#0755ed;color:white;border:0;border-radius:8px;margin-top:12px;font-weight:bold}footer{background:#10265d;color:white;text-align:center;padding:25px}
+@media(max-width:1000px){.categories{grid-template-columns:repeat(5,1fr)}.products{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.brand{min-width:200px}.brand strong{font-size:22px}}
+@media(max-width:600px){.strip{font-size:11px}.head{flex-wrap:wrap;gap:10px;padding:12px}.brand{min-width:0;flex:1}.brand strong{font-size:19px}.bag{font-size:34px}.head-actions{font-size:12px;gap:8px}.search{order:3;flex-basis:100%;max-width:none}.search input{padding:12px}.search button{padding:0 16px}nav{gap:20px;padding:13px;font-size:13px}main{padding:10px}.hero{min-height:210px;padding:20px 15px}.hero h1{font-size:32px}.hero p{font-size:15px}.hero-art{font-size:58px;padding:0}.offer{font-size:13px;padding:10px}.offer b{font-size:32px}.hero .cta{font-size:14px;padding:10px 17px}.categories{grid-template-columns:repeat(5,1fr);gap:6px}.cat{font-size:11px;padding:9px 2px}.cat i{font-size:26px}.section-head h2{font-size:20px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pic{height:125px;font-size:58px}.product{padding:7px}.product h3{font-size:13px}.price{font-size:17px}.side{grid-template-columns:1fr}.perks{display:grid;grid-template-columns:1fr 1fr}.perk{font-size:12px}.refer{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="strip"><span>🚚 Free Delivery on orders above ₹499</span><span>↩️ Easy Returns</span><span>🔒 Secure Payments</span><span>📱 Download App　　👤 Login / Register</span></div>
+<header class="head">
+ <a class="brand" href="#"><span class="bag">🛍️</span><span><strong>INDIA<br>MEGA STORE</strong><small>Shop Smart... Live Better...</small></span></a>
+ <div class="search"><input id="search" placeholder="Search for products..." aria-label="Search products"><button onclick="searchProducts()">⌕</button></div>
+ <div class="head-actions"><button onclick="alert('Wishlist feature jald aa raha hai!')">♡ Wishlist</button><button onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</button></div>
+</header>
+<nav><a href="#">☰ All Categories⌄</a><a href="#">⌂ Home</a><a href="#products">Mobiles</a><a href="#products">Electronics⌄</a><a href="#products">Fashion⌄</a><a href="#products">Home & Kitchen⌄</a><a href="#products">Beauty & Health⌄</a><a href="#products">More⌄</a><a href="#seller">Become a Seller</a><a href="#admin">Admin Demo</a></nav>
+<main>
+<section class="hero"><div class="hero-copy"><h1>Big Savings<br><span>Big Happiness</span></h1><p>Shop More　Save More</p><button class="cta" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div><div class="hero-art">🛍️👫</div><div class="offer">UP TO<b>80%</b> OFF</div></section>
+<section class="categories">
+<div class="cat"><i>👗</i>Fashion</div><div class="cat"><i>👟</i>Footwear</div><div class="cat"><i>📱</i>Mobiles</div><div class="cat"><i>💻</i>Electronics</div><div class="cat"><i>🍳</i>Home & Kitchen</div><div class="cat"><i>💄</i>Beauty</div><div class="cat"><i>🛋️</i>Home Decor</div><div class="cat"><i>🧸</i>Toys & Kids</div><div class="cat"><i>⚽</i>Sports</div><div class="cat"><i>🛒</i>Groceries</div>
+</section>
+<div class="section-head" id="products"><h2>🔥 Top Deals for You</h2><span>See all →</span></div>
+<div class="layout"><section class="products" id="productGrid"></section><aside class="side"><div class="perks"><div class="perk"><i>🚚</i><span><b>Free Delivery</b><small>On ₹499+</small></span></div><div class="perk"><i>🛡️</i><span><b>Secure Payment</b><small>100% Secure</small></span></div><div class="perk"><i>↩️</i><span><b>Easy Returns</b><small>7 Days Return</small></span></div></div><div class="refer">🎁 Refer & Earn<small>Get ₹100 Shopping Credit</small></div></aside></div>
+</main>
+
+<section id="seller" style="background:#fff;border-radius:14px;padding:20px;margin:24px 0;box-shadow:0 2px 10px #15265c0b">
+ <h2 style="margin:0 0 8px">🤝 Become a Seller</h2>
+ <p style="color:#687086;margin-top:0">India Mega Store par apna samaan bechne ke liye details bharein.</p>
+ <form id="sellerForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+  <input name="sellerName" required placeholder="Aapka poora naam" style="padding:13px;border:1px solid #ccd3e3;border-radius:8px">
+  <input name="shopName" required placeholder="Dukaan / Business ka naam" style="padding:13px;border:1px solid #ccd3e3;border-radius:8px">
+  <input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" style="padding:13px;border:1px solid #ccd3e3;border-radius:8px">
+  <select name="category" required style="padding:13px;border:1px solid #ccd3e3;border-radius:8px"><option value="">Product category chunein</option><option>Fashion</option><option>Electronics</option><option>Home & Kitchen</option><option>Beauty</option><option>Footwear</option><option>Other</option></select>
+  <button class="add" type="submit" style="margin:0">Seller Registration Submit Karein</button>
+ </form>
+ <p id="sellerMessage" aria-live="polite" style="color:#16834b;font-weight:bold"></p>
+</section>
+<section id="admin" style="background:#fff;border-radius:14px;padding:20px;margin:24px 0;box-shadow:0 2px 10px #15265c0b">
+ <h2 style="margin:0 0 8px">🛠️ Admin Panel — Demo Preview</h2>
+ <p style="color:#a04b00;background:#fff4df;padding:10px;border-radius:8px">Yeh sirf demo hai. Ismein data isi browser mein save hota hai. Yeh secure admin login ya live marketplace backend nahi hai.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><strong>Seller applications: <span id="sellerCount">0</span></strong><button class="add" style="width:auto;margin:0" type="button" onclick="renderSellers()">Refresh List</button></div>
+ <div id="sellerList" style="overflow:auto;margin-top:12px"><p>Abhi koi seller application nahi hai.</p></div>
+</section>
+
+<footer><b>INDIA MEGA STORE</b><p>Shop Smart... Live Better...</p><small>© 2026 India Mega Store. Demo store — online orders and payments are not enabled yet.</small></footer>
+<div class="cart-panel" id="cartPanel"><b>Your Shopping Cart</b><button style="float:right;border:0;background:none;font-size:22px" onclick="toggleCart()">×</button><div id="cartItems"></div><div id="total"></div><button class="checkout" onclick="checkout()">Proceed to Checkout</button></div>
+<script>
+const products=[
+{id:1,name:"Men's Casual Shoes",price:499,old:1699,off:"70% OFF",icon:"👟"},
+{id:2,name:"Smartphone 5G",price:7999,old:19999,off:"60% OFF",icon:"📱"},
+{id:3,name:"Women's Pink Dress",price:399,old:1599,off:"75% OFF",icon:"👗"},
+{id:4,name:"Air Fryer 4L",price:1999,old:5999,off:"65% OFF",icon:"🍟"},
+{id:5,name:"Smart Watch",price:1499,old:3749,off:"60% OFF",icon:"⌚"},
+{id:6,name:"Cookware Set",price:999,old:1999,off:"50% OFF",icon:"🍲"},
+{id:7,name:"Wireless Headphones",price:899,old:1999,off:"55% OFF",icon:"🎧"},
+{id:8,name:"Beauty Care Kit",price:499,old:999,off:"50% OFF",icon:"🧴"}
+];let cart=[];
+function render(list=products){document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="product"><span class="discount">${p.off}</span><div class="pic">${p.icon}</div><h3>${p.name}</h3><div><span class="price">₹${p.price.toLocaleString('en-IN')}</span><span class="old">₹${p.old.toLocaleString('en-IN')}</span></div><button class="add" onclick="addToCart(${p.id})">🛒 Add to Cart</button></article>`).join('')||'<p>Koi product nahi mila.</p>'}
+function addToCart(id){let p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart()}
+function updateCart(){document.getElementById('count').textContent=cart.reduce((s,p)=>s+p.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(p=>`<div class="cart-row"><span>${p.name} × ${p.qty}</span><b>₹${p.price*p.qty}</b></div>`).join(''):'<p>Your cart is empty.</p>';document.getElementById('total').innerHTML=cart.length?`<p><b>Total: ₹${cart.reduce((s,p)=>s+p.price*p.qty,0).toLocaleString('en-IN')}</b></p>`:''}
+function toggleCart(){document.getElementById('cartPanel').classList.toggle('open')}
+function searchProducts(){let q=document.getElementById('search').value.toLowerCase();render(products.filter(p=>p.name.toLowerCase().includes(q)))}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')searchProducts()});
+function checkout(){alert('Yeh abhi demo hai. Real orders ke liye seller, delivery, secure payment aur admin system connect karna hoga.')}
+render();updateCart();
+
+const sellerForm=document.getElementById('sellerForm');
+function getSellerApps(){try{return JSON.parse(localStorage.getItem('ims_seller_apps')||'[]')}catch(e){return []}}
+sellerForm.addEventListener('submit',function(e){
+ e.preventDefault();
+ const f=new FormData(sellerForm);
+ const app={name:f.get('sellerName').trim(),shop:f.get('shopName').trim(),phone:f.get('phone').trim(),category:f.get('category'),date:new Date().toLocaleDateString('en-IN')};
+ const apps=getSellerApps();apps.push(app);localStorage.setItem('ims_seller_apps',JSON.stringify(apps));
+ document.getElementById('sellerMessage').textContent='Aapki demo application is browser mein save ho gayi hai.';
+ sellerForm.reset();renderSellers();
+});
+function renderSellers(){
+ const apps=getSellerApps();
+ document.getElementById('sellerCount').textContent=apps.length;
+ const list=document.getElementById('sellerList');
+ if(!apps.length){list.innerHTML='<p>Abhi koi seller application nahi hai.</p>';return;}
+ list.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Naam</th><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Dukaan</th><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Mobile</th><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Category</th></tr></thead><tbody>'+apps.map(a=>'<tr>'+[a.name,a.shop,a.phone,a.category].map(v=>'<td style="padding:9px;border-bottom:1px solid #eee">'+escapeHtml(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderSellers();
+
+</script>
+</body></html>
