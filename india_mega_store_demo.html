@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Mega Store</title>
+<style>
+:root{--navy:#142b52;--orange:#ff9f1c;--bg:#f4f6fa;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:14px 4%;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;white-space:nowrap}.brand span{color:#ffc04d}
+.search{display:flex;flex:1;min-width:190px}.search input{width:100%;padding:12px;border:0;border-radius:8px 0 0 8px;font-size:15px}.search button{border:0;background:var(--orange);padding:0 18px;border-radius:0 8px 8px 0;font-weight:bold}
+.actions{display:flex;gap:12px;align-items:center}.actions button{background:#29456f;color:white;border:1px solid #5c7293;border-radius:8px;padding:10px;cursor:pointer}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 4%;background:white;box-shadow:0 2px 8px #0000000d}
+nav button{border:0;background:#edf1f7;padding:9px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.hero{margin:18px auto;max-width:1200px;background:linear-gradient(110deg,#142b52,#315d91);color:white;border-radius:16px;padding:28px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 10px}.hero p{line-height:1.5}.hero .tag{display:inline-block;background:#ffcf70;color:#332000;padding:7px 12px;border-radius:20px;font-weight:bold}
+.hero .art{font-size:clamp(58px,12vw,110px)}
+main{max-width:1200px;margin:auto;padding:0 16px 40px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px}.section-title h2{margin:0;font-size:22px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cat{background:white;border-radius:12px;padding:16px;text-align:center;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #1720330c}.cat .emoji{font-size:30px;display:block;margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 9px #17203310}.photo{height:140px;display:grid;place-items:center;background:linear-gradient(135deg,#eef2f8,#dfe7f3);font-size:60px}.info{padding:12px}.info h3{font-size:15px;margin:0 0 8px}.price{font-weight:bold;font-size:18px}.old{color:#7b8493;text-decoration:line-through;font-size:12px;margin-left:6px}.info button,.primary{margin-top:10px;width:100%;border:0;border-radius:8px;padding:10px;background:var(--orange);font-weight:bold;cursor:pointer}
+.panel{display:none;background:white;border-radius:12px;padding:18px;margin:20px 0}.panel.show{display:block}.panel input,.panel select,.panel textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccd3df;border-radius:7px}
+footer{text-align:center;padding:24px;background:#122544;color:#dce5f3;font-size:13px}
+.cart-list{padding-left:20px}.notice{font-size:13px;color:#596579;line-height:1.5}
+@media(max-width:700px){.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}header{gap:10px}.actions{width:100%}.hero{margin:12px;padding:22px}.photo{height:115px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🇮🇳 INDIA <span>MEGA STORE</span></div>
+  <div class="search"><input id="search" placeholder="सामान खोजें..." oninput="renderProducts()"><button onclick="renderProducts()">खोजें</button></div>
+  <div class="actions"><button onclick="showCart()">🛒 कार्ट (<span id="cartCount">0</span>)</button><button onclick="toggleSeller()">🏪 Seller बनें</button></div>
+</header>
+<nav>
+  <button onclick="filterCategory('सभी')">सभी सामान</button><button onclick="filterCategory('फैशन')">फैशन</button>
+  <button onclick="filterCategory('इलेक्ट्रॉनिक्स')">इलेक्ट्रॉनिक्स</button><button onclick="filterCategory('जूते')">जूते</button>
+  <button onclick="filterCategory('घर')">घर और किचन</button><button onclick="filterCategory('ब्यूटी')">ब्यूटी</button>
+</nav>
+<section class="hero">
+  <div><span class="tag">एक ही जगह, सब कुछ</span><h1>India Mega Store में आपका स्वागत है!</h1>
+  <p>फैशन, इलेक्ट्रॉनिक्स और रोज़मर्रा की चीज़ें — सब एक ही दुकान पर।<br>भारत भर के ग्राहकों के लिए ऑनलाइन शॉपिंग।</p></div>
+  <div class="art">🛍️📦</div>
+</section>
+<main>
+  <div class="section-title"><h2>श्रेणियाँ</h2></div>
+  <div class="categories">
+    <div class="cat" onclick="filterCategory('फैशन')"><span class="emoji">👕</span>फैशन</div>
+    <div class="cat" onclick="filterCategory('इलेक्ट्रॉनिक्स')"><span class="emoji">📱</span>इलेक्ट्रॉनिक्स</div>
+    <div class="cat" onclick="filterCategory('जूते')"><span class="emoji">👟</span>जूते</div>
+    <div class="cat" onclick="filterCategory('घर')"><span class="emoji">🏠</span>घर और किचन</div>
+  </div>
+  <div class="section-title"><h2 id="productHeading">लोकप्रिय प्रोडक्ट</h2><button onclick="filterCategory('सभी')">सभी देखें</button></div>
+  <div class="products" id="products"></div>
+
+  <section class="panel" id="cartPanel"><div class="section-title"><h2>आपका शॉपिंग कार्ट</h2><button onclick="closePanels()">बंद करें</button></div><div id="cartItems"></div><p id="cartTotal"></p><button class="primary" onclick="alert('यह डेमो है। असली ऑर्डर और पेमेंट के लिए वेबसाइट पर सुरक्षित बैकएंड जोड़ना होगा।')">ऑर्डर आगे बढ़ाएँ</button></section>
+
+  <section class="panel" id="sellerPanel"><div class="section-title"><h2>Seller Registration</h2><button onclick="closePanels()">बंद करें</button></div>
+    <p class="notice">दुकानदार बनने के लिए नीचे जानकारी भरें। यह अभी डेमो फॉर्म है; जानकारी कहीं भेजी या सेव नहीं होती।</p>
+    <label>दुकान / बिज़नेस का नाम</label><input placeholder="अपनी दुकान का नाम">
+    <label>आपका नाम</label><input placeholder="पूरा नाम">
+    <label>मोबाइल नंबर</label><input type="tel" placeholder="10 अंकों का मोबाइल नंबर">
+    <label>आप क्या बेचना चाहते हैं?</label><select><option>फैशन</option><option>इलेक्ट्रॉनिक्स</option><option>जूते</option><option>घर और किचन</option><option>अन्य</option></select>
+    <button class="primary" onclick="alert('धन्यवाद! यह केवल नमूना फॉर्म है। लाइव Seller अकाउंट के लिए सर्वर और सत्यापन जोड़ना होगा।')">रजिस्ट्रेशन भेजें</button>
+  </section>
+  <p class="notice">नोट: यह शुरुआती वेबसाइट डेमो है। अभी वास्तविक लॉगिन, पेमेंट, ऑर्डर सेव करना, Seller Dashboard, डिलीवरी और Admin Panel जुड़े नहीं हैं। इन्हें लाइव करने के लिए सुरक्षित सर्वर, डेटाबेस, पेमेंट गेटवे और कानूनी/व्यावसायिक सेटअप की जरूरत होगी।</p>
+</main>
+<footer>© 2026 India Mega Store · हर सामान, एक ही दुकान पर!</footer>
+<script>
+const products=[
+ {name:'कॉटन टी-शर्ट',cat:'फैशन',price:399,old:599,emoji:'👕'},
+ {name:'स्मार्टफोन',cat:'इलेक्ट्रॉनिक्स',price:8999,old:10999,emoji:'📱'},
+ {name:'स्पोर्ट्स शूज़',cat:'जूते',price:1299,old:1799,emoji:'👟'},
+ {name:'किचन सेट',cat:'घर',price:799,old:999,emoji:'🍳'},
+ {name:'हैंडबैग',cat:'फैशन',price:699,old:999,emoji:'👜'},
+ {name:'वायरलेस हेडफोन',cat:'इलेक्ट्रॉनिक्स',price:999,old:1499,emoji:'🎧'},
+ {name:'होम कुशन सेट',cat:'घर',price:499,old:699,emoji:'🛋️'},
+ {name:'स्किन केयर किट',cat:'ब्यूटी',price:549,old:799,emoji:'🧴'}
+];
+let active='सभी',cart=[];
+function renderProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=products.filter(p=>(active==='सभी'||p.cat===active)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+ document.getElementById('productHeading').textContent=active==='सभी'?'लोकप्रिय प्रोडक्ट':active+' के प्रोडक्ट';
+ document.getElementById('products').innerHTML=list.map((p)=>`<article class="product"><div class="photo">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="price">₹${p.price.toLocaleString('en-IN')} <span class="old">₹${p.old.toLocaleString('en-IN')}</span></div><button onclick="addCart('${p.name}')">कार्ट में डालें</button></div></article>`).join('')||'<p>कोई सामान नहीं मिला।</p>';
+}
+function filterCategory(c){active=c;renderProducts();window.scrollTo({top:450,behavior:'smooth'})}
+function addCart(name){cart.push(name);document.getElementById('cartCount').textContent=cart.length}
+function showCart(){closePanels();document.getElementById('cartPanel').classList.add('show');let counts={};cart.forEach(n=>counts[n]=(counts[n]||0)+1);document.getElementById('cartItems').innerHTML=cart.length?Object.entries(counts).map(([n,c])=>`<p>${n} × ${c}</p>`).join(''):'कार्ट अभी खाली है।';let total=cart.reduce((s,n)=>s+products.find(p=>p.name===n).price,0);document.getElementById('cartTotal').textContent='कुल: ₹'+total.toLocaleString('en-IN')}
+function toggleSeller(){closePanels();document.getElementById('sellerPanel').classList.add('show');document.getElementById('sellerPanel').scrollIntoView({behavior:'smooth'})}
+function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'))}
+renderProducts();
+</script>
+</body>
+</html>
